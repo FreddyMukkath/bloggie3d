@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# encoders built by build_x264.sh (keep only the patches)
+bin/*
+!bin/*.patch

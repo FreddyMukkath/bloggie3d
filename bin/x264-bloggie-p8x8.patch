@@ -1,0 +1,12 @@
+--- encoder/analyse.c.intra	2026-11-30 01:57:40.620594812 +0000
++++ encoder/analyse.c	2026-11-30 01:57:40.636776628 +0000
+@@ -3094,7 +3094,8 @@
+ 
+             /* Now do 16x8/8x16 */
+             int i_thresh16x8 = analysis.l0.me8x8[1].cost_mv + analysis.l0.me8x8[2].cost_mv;
+-            if( ( flags & X264_ANALYSE_PSUB16x16 ) && (!analysis.b_early_terminate ||
++            if( 0 /* Bloggie MHS-FS3: its encoder never emits 16x8 / 8x16; keep 16x16 + 8x8 only */ &&
++                ( flags & X264_ANALYSE_PSUB16x16 ) && (!analysis.b_early_terminate ||
+                 analysis.l0.i_cost8x8 < analysis.l0.me16x16.cost + i_thresh16x8) )
+             {
+                 int i_avg_mv_ref_cost = (analysis.l0.me8x8[2].cost_mv + analysis.l0.me8x8[2].i_ref_cost

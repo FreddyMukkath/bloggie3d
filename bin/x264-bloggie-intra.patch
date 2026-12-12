@@ -1,0 +1,49 @@
+--- encoder/analyse.c.orig	2026-11-29 23:33:15.960956572 +0000
++++ encoder/analyse.c	2026-11-29 23:33:15.977439536 +0000
+@@ -479,7 +479,7 @@
+     {I_PRED_16x16_DC_LEFT, I_PRED_16x16_H, -1, -1, -1},
+     {I_PRED_16x16_DC_TOP, I_PRED_16x16_V, -1, -1, -1},
+     {I_PRED_16x16_V, I_PRED_16x16_H, I_PRED_16x16_DC, -1, -1},
+-    {I_PRED_16x16_V, I_PRED_16x16_H, I_PRED_16x16_DC, I_PRED_16x16_P, -1},
++    {I_PRED_16x16_V, I_PRED_16x16_H, I_PRED_16x16_DC, -1, -1}, /* Bloggie: no Plane */
+ };
+ 
+ static const int8_t chroma_mode_available[5][5] =
+@@ -488,7 +488,7 @@
+     {I_PRED_CHROMA_DC_LEFT, I_PRED_CHROMA_H, -1, -1, -1},
+     {I_PRED_CHROMA_DC_TOP, I_PRED_CHROMA_V, -1, -1, -1},
+     {I_PRED_CHROMA_V, I_PRED_CHROMA_H, I_PRED_CHROMA_DC, -1, -1},
+-    {I_PRED_CHROMA_V, I_PRED_CHROMA_H, I_PRED_CHROMA_DC, I_PRED_CHROMA_P, -1},
++    {I_PRED_CHROMA_V, I_PRED_CHROMA_H, I_PRED_CHROMA_DC, -1, -1}, /* Bloggie: no Plane */
+ };
+ 
+ static const int8_t i8x8_mode_available[2][5][10] =
+@@ -510,20 +510,20 @@
+ };
+ 
+ static const int8_t i4x4_mode_available[2][5][10] =
+-{
++{   /* Bloggie MHS-FS3: its decoder only reconstructs V / H / DC 4x4 prediction */
+     {
+         {I_PRED_4x4_DC_128, -1, -1, -1, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC_LEFT, I_PRED_4x4_H, I_PRED_4x4_HU, -1, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC_TOP, I_PRED_4x4_V, I_PRED_4x4_DDL, I_PRED_4x4_VL, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, I_PRED_4x4_DDL, I_PRED_4x4_VL, I_PRED_4x4_HU, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, I_PRED_4x4_DDL, I_PRED_4x4_DDR, I_PRED_4x4_VR, I_PRED_4x4_HD, I_PRED_4x4_VL, I_PRED_4x4_HU, -1},
++        {I_PRED_4x4_DC_LEFT, I_PRED_4x4_H, -1, -1, -1, -1, -1, -1, -1, -1},
++        {I_PRED_4x4_DC_TOP, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1, -1},
++        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1},
++        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1},
+     },
+     {
+         {I_PRED_4x4_DC_128, -1, -1, -1, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC_LEFT, I_PRED_4x4_H, I_PRED_4x4_HU, -1, -1, -1, -1, -1, -1, -1},
++        {I_PRED_4x4_DC_LEFT, I_PRED_4x4_H, -1, -1, -1, -1, -1, -1, -1, -1},
+         {I_PRED_4x4_DC_TOP, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, I_PRED_4x4_HU, -1, -1, -1, -1, -1, -1},
+-        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, I_PRED_4x4_DDR, I_PRED_4x4_VR, I_PRED_4x4_HD, I_PRED_4x4_HU, -1, -1, -1},
++        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1},
++        {I_PRED_4x4_DC, I_PRED_4x4_H, I_PRED_4x4_V, -1, -1, -1, -1, -1, -1, -1},
+     }
+ };
+ 
