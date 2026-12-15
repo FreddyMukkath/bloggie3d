@@ -1,0 +1,17 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Links, scripts and files
+        run: python3 tests/basics.py
+      - name: Install ffmpeg and nasm
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg nasm
+      - name: Build the patched encoder
+        run: ./build_x264.sh
+      - name: Convert a test clip
+        run: python3 tests/test_convert.py

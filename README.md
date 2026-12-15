@@ -1,5 +1,7 @@
 # bloggie3d: play 3D films on a Sony Bloggie 3D (MHS-FS3)
 
+[![checks](https://github.com/FreddyMukkath/bloggie3d/actions/workflows/checks.yml/badge.svg)](https://github.com/FreddyMukkath/bloggie3d/actions/workflows/checks.yml)
+
 The Sony Bloggie 3D (2011) is a pocket camcorder with two lenses and a glasses-free 3D screen. It only
 plays its own recordings. This converter turns a side-by-side 3D video (or a 2D one) into a clip the
 camera plays in 3D, writes it straight into the camera's folder, and makes the thumbnail. A 90-minute film
